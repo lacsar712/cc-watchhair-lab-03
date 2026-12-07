@@ -1,0 +1,22 @@
+乙案线上流程 · base=http://127.0.0.1:14302
+
+[A 残意图] POST intent -> 200 complete=False missing=['right']
+  正式表未动：movement.status=草稿 handover_state=未交班；badge=交班意图待升正 voucher=intent
+  hairs 已交班集合不含残件：False（集合 2 个）
+  残件升正 -> HTTP 400 error=意图凭证不齐，不能升正：工位封印缺侧：右侧
+  升正被拒后拒因钉详情：意图凭证不齐，不能升正：工位封印缺侧：右侧
+  归档 -> HTTP 200 count=1 archived=['HV-INT-MOVE-SCRIPT-BETA-RES-1206224712-2fde5c-206T2247130800-761d76']
+  归档后 badge=残交班已归档（只读） voucher=archived
+  归档凭证再升正 -> HTTP {'error': '残交班已沉入只读归档层，不可升正', 'code': 'handover_rejected'} error=残交班已沉入只读归档层，不可升正
+  [PASS] 残交班只在意图/归档层，hairs 始终读不到，归档只读不可升正
+
+[B 齐套意图] voucher=HV-INT-MOVE-SCRIPT-BETA-OK-1206224713-7d838c-206T2247130800-91206b complete=True；正式表仍为草稿
+  升正 -> HTTP 200 message=凭证 HV-INT-MOVE-SCRIPT-BETA-OK-1206224713-7d838c-206T2247130800-91206b 已升正；游丝选配自此改读已交班集合
+  升正后：徽亮=正式已交班 主行=正式/formal seals=2 formal_slip=1
+  hairs 可选配候选含 MOVE-SCRIPT-BETA-OK-1206224713-7d838c：handover={'voucher_no': 'HV-INT-MOVE-SCRIPT-BETA-OK-1206224713-7d838c-206T2247130800-91206b', 'slip_no': 'JTB-BETA-B-MOVE-SCRIPT-BETA-OK-1206224713-7d838c', 'shift': '拉绍德封乙案齐套班', 'promoted_at': '2026-12-06T22:47:13+08:00'}
+  三灯： {'movements': True, 'hairs': True, 'gate': True}
+  联查 MOVE-SCRIPT-BETA-OK-1206224713-7d838c: consistent=True mismatch_count=0
+
+[PASS] 乙案全流程：意图不动正式表 → 残件拒升/归档只读 → 齐套升正后 hairs 放行、三灯绿、账实相符
+=== 乙案线上断言全部通过（残件 MOVE-SCRIPT-BETA-RES-1206224712-2fde5c / 齐套 MOVE-SCRIPT-BETA-OK-1206224713-7d838c）===
+BETA_EXIT=0

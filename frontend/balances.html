@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/static/css/watchhair.css" />
 </head>
 <body>
-<aside class="timeline"><span class="brand">游丝校准台</span><a href="/movements.html">机芯入台</a><a href="/hairs.html">游丝选配</a><a href="/balances.html" class="active">摆轮装校</a><a href="/isochrons.html">等时性测</a><a href="/positions.html">位差测</a><a href="/temps.html">温度补偿</a><a href="/rates.html">走时走字</a><a href="/certs.html">出厂检定签</a><button type="button" id="btn-logout">退出登录</button></aside>
+<aside class="timeline"><span class="brand">游丝校准台</span><a href="/movements.html">机芯入台</a><a href="/seals.html">工位封印附页</a><a href="/hairs.html">游丝选配</a><a href="/balances.html" class="active">摆轮装校</a><a href="/isochrons.html">等时性测</a><a href="/positions.html">位差测</a><a href="/temps.html">温度补偿</a><a href="/rates.html">走时走字</a><a href="/certs.html">出厂检定签</a><button type="button" id="btn-logout">退出登录</button></aside>
   <div class="page-main">
 
     <header>
@@ -16,6 +16,17 @@
       <p id="session-banner" class="muted">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash hidden"></div>
+    <section class="card" id="ho-trace-card">
+      <div class="card-head"><h2>交班痕 · 摆轮装校读口（装校前先看机芯是否正式交班）</h2></div>
+      <p class="muted">读 movements_svc 交班详情：未交班 / 残交班时此处显“未见交班痕”红牌，摆轮装校不应接续；齐套升正后显示凭证、交接条与双侧封印。</p>
+      <div class="ho-grid" style="align-items:end">
+        <label style="grid-column:minmax(220px,1.4fr)">机芯号牌 move_no
+          <input id="bal-ho-ref" type="text" placeholder="输入机芯号牌查交班痕" />
+        </label>
+        <button type="button" id="btn-bal-ho-query">查交班痕</button>
+      </div>
+      <div id="bal-ho-trace" style="margin-top:10px"><span class="chip">输入号牌后查询</span></div>
+    </section>
     <section class="card">
       <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>

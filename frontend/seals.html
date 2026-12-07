@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>钟表游丝校准台 · 工位封印附页</title>
+  <link rel="stylesheet" href="/static/css/watchhair.css" />
+</head>
+<body>
+<aside class="timeline"><span class="brand">游丝校准台</span><a href="/movements.html">机芯入台</a><a href="/seals.html" class="active">工位封印附页</a><a href="/hairs.html">游丝选配</a><a href="/balances.html">摆轮装校</a><a href="/isochrons.html">等时性测</a><a href="/positions.html">位差测</a><a href="/temps.html">温度补偿</a><a href="/rates.html">走时走字</a><a href="/certs.html">出厂检定签</a><button type="button" id="btn-logout">退出登录</button></aside>
+  <div class="page-main">
+
+    <header>
+      <h1>工位封印交接条附页 · 拉绍德封交班账实</h1>
+      <p class="muted">逐号牌点出左侧 / 右侧封印缺侧；回滚后封印零行时，缺侧由交班账册最近一次尝试钉出。联查核对主行 / 封印 / 交接条 / 凭证账实。</p>
+      <p id="session-banner" class="muted">加载会话…</p>
+    </header>
+    <div id="flash-bar" class="flash hidden"></div>
+
+    <section class="card">
+      <div class="ho-grid" style="align-items:end">
+        <label style="grid-column:minmax(220px,1.4fr)">按号牌查附页
+          <input id="seal-ref" type="text" placeholder="留空 = 全部号牌；如 MOVE-SCRIPT-RACE-…" />
+        </label>
+        <button type="button" id="btn-seal-query">查询该号牌</button>
+        <button type="button" class="secondary" id="btn-seal-all">全部附页</button>
+        <button type="button" class="secondary" id="btn-reconcile">刷新联查账实</button>
+      </div>
+      <div id="seal-lamps" class="lamp-row" style="margin-top:12px"></div>
+      <div id="seal-stats" class="ho-stat-tiles"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>封印附页（左右侧别 · 缺侧点名）</h2><span class="muted" id="appx-checked"></span></div>
+      <div id="seal-appendix"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>封印 / 交接条联查核对账实</h2><button type="button" id="btn-rec-refresh">刷新</button></div>
+      <div id="reconcile-box"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>残交班只读归档层（handover_archive）</h2><button type="button" id="btn-archive-refresh">刷新</button></div>
+      <div id="archive-box"><p class="muted">加载中…</p></div>
+    </section>
+
+  </div>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/pages/seals.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+拉绍德封交班抢写脚本 · base=http://127.0.0.1:14302 · 探活 /api/me -> 401
+
+=== 场景 1：夹具交班漏封印（应挂红、整笔拒） ===
+  POST handover(seals=[]) -> HTTP 400 error=工位封印缺侧：左侧、右侧
+  详情徽: lit=False state=未交班 label=未交班·已拒
+  拒因钉详情: 工位封印缺侧：左侧、右侧
+  封印附页: 已落行=0 缺侧=['左侧', '右侧'] source=attempt_ledger
+  联查: seal_rows=0 slip_rows=0 consistent=True issues=[]
+  三灯: {'movements': False, 'hairs': False, 'gate': False}
+  [PASS] 漏封印正确挂红：计数不涨、零行、拒因入详情、三灯红
+
+=== 场景 2：同号牌双会话并发双交班（应只一路） ===
+  双会话已登录: sessionA=3739c955… sessionB=5d150d31…（独立 CookieJar）
+  lane0 -> HTTP 200 ok=True
+  lane1 -> HTTP 409 error=同号牌 MOVE-SCRIPT-RACE-1206223706-8d7447 已有正式交班凭证 HV-MOVE-SCRIPT-RACE-1206223706-8d7447-206T2237070800-6da9c2；双交班只一路，本次抢写拒绝
+  胜者详情: badge=formal voucher=HV-MOVE-SCRIPT-RACE-1206223706-8d7447-206T2237070800-6da9c2 seals=2 slips=1
+  联查: seal_rows=2 formal_slip=1 voucher=formal consistent=True
+  三灯: {'movements': True, 'hairs': True, 'gate': True}
+  [PASS] 争用只一路：一胜一拒，正式凭证/封印/交接条各 1/2/1，三灯全绿
+
+=== 全部脚本断言通过（号牌：MOVE-SCRIPT-NOSEAL-1206223705-92e095, MOVE-SCRIPT-RACE-1206223706-8d7447）===

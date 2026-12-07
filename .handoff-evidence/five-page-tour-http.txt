@@ -1,0 +1,42 @@
+五页巡 HTTP 层证据 · 2026-12-06 22:45:15 · base=http://127.0.0.1:14302
+===== 登录 =====
+{"ok": true, "user": {"username": "dispatcher", "role": "dispatcher"}, "token": "55abba745d2055b68d9371e88561c043"}
+
+===== 页面（带会话 cookie） =====
+/login                 200 text/html; charset=utf-8
+/movements.html        200 text/html; charset=utf-8
+/seals.html            200 text/html; charset=utf-8
+/hairs.html            200 text/html; charset=utf-8
+/balances.html         200 text/html; charset=utf-8
+/isochrons.html        200 text/html; charset=utf-8
+/positions.html        200 text/html; charset=utf-8
+/temps.html            200 text/html; charset=utf-8
+/rates.html            200 text/html; charset=utf-8
+/certs.html            200 text/html; charset=utf-8
+
+===== 未登录保护 =====
+GET /movements.html no-cookie -> 302 -> http://127.0.0.1:14302/login
+
+===== 静态资源 =====
+/static/css/watchhair.css                  200 text/css; charset=utf-8 6120B
+/static/js/common.js                       200 application/javascript; charset=utf-8 5401B
+/static/js/pages/movements.js              200 application/javascript; charset=utf-8 13049B
+/static/js/pages/seals.js                  200 application/javascript; charset=utf-8 6622B
+/static/js/pages/hairs.js                  200 application/javascript; charset=utf-8 4573B
+/static/js/pages/balances.js               200 application/javascript; charset=utf-8 4351B
+/static/js/pages/rates.js                  200 application/javascript; charset=utf-8 1767B
+/static/js/pages/certs.js                  200 application/javascript; charset=utf-8 1773B
+
+===== 关键 API =====
+/api/me                            -> 200 (58B)
+/api/gate/board                    -> 200 (3024B)
+/api/gate/triage                   -> 200 (1090B)
+/api/gate/snapshot                 -> 200 (11665B)
+/api/gate/handover                 -> 200 (4445B)
+/api/movements/reconcile           -> 200 (1328B)
+/api/movements/archive             -> 200 (13B)
+/api/hairs/selectable              -> 200 (621B)
+
+===== observer 只读角色：POST 交班应 403 =====
+observer POST /api/movements/handover -> 403
+{"error": "只读账号不可写"}

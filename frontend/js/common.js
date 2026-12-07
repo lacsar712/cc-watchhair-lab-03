@@ -92,6 +92,33 @@ window.WH = {
     bar.classList.remove("hidden");
     bar.classList.toggle("err", !!err);
     bar.textContent = String(msg && msg.message ? msg.message : msg);
+  },
+  esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+    ));
+  },
+  /* 拉绍德封交班三灯：lamps = {movements:{ok,detail,...}, hairs:..., gate:...} */
+  renderHoLamps(el, lamps) {
+    if (!el || !lamps) return;
+    const names = { movements: "movements_svc · 入台写口灯", hairs: "hairs_svc · 选配读集合灯", gate: "hair_gate · 封印联查灯" };
+    el.innerHTML = Object.keys(names).map((k) => {
+      const l = lamps[k] || { ok: false, detail: "无数据" };
+      return `<div class="lamp ${l.ok ? "ok" : "bad"}">
+        <span class="lamp-dot"></span>
+        <div><b>${names[k]} · ${l.ok ? "绿" : "红"}</b>
+        <div class="lamp-detail">${this.esc(l.detail || "")}</div></div></div>`;
+    }).join("");
+  },
+  sideChips(missingSides, presentSides) {
+    const labels = { left: "左侧", right: "右侧" };
+    return ["left", "right"].map((s) => {
+      const miss = (missingSides || []).includes(s);
+      const present = (presentSides || []).includes(s);
+      const cls = miss ? "miss" : (present ? "ok" : "");
+      const txt = labels[s] + (miss ? "·缺" : (present ? "·已落印" : "·未落"));
+      return `<span class="side-chip ${cls}">${txt}</span>`;
+    }).join("");
   }
 };
 WH.wireChrome();

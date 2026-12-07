@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/static/css/watchhair.css" />
 </head>
 <body>
-<aside class="timeline"><span class="brand">游丝校准台</span><a href="/movements.html" class="active">机芯入台</a><a href="/hairs.html">游丝选配</a><a href="/balances.html">摆轮装校</a><a href="/isochrons.html">等时性测</a><a href="/positions.html">位差测</a><a href="/temps.html">温度补偿</a><a href="/rates.html">走时走字</a><a href="/certs.html">出厂检定签</a><button type="button" id="btn-logout">退出登录</button></aside>
+<aside class="timeline"><span class="brand">游丝校准台</span><a href="/movements.html" class="active">机芯入台</a><a href="/seals.html">工位封印附页</a><a href="/hairs.html">游丝选配</a><a href="/balances.html">摆轮装校</a><a href="/isochrons.html">等时性测</a><a href="/positions.html">位差测</a><a href="/temps.html">温度补偿</a><a href="/rates.html">走时走字</a><a href="/certs.html">出厂检定签</a><button type="button" id="btn-logout">退出登录</button></aside>
   <div class="page-main">
 
     <header>
@@ -16,6 +16,44 @@
       <p id="session-banner" class="muted">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash hidden"></div>
+    <section class="card" id="ho-console-card">
+      <div class="card-head">
+        <h2>拉绍德封交班写口 · 主行 / 工位左右封印 / 交接条 一次写齐</h2>
+        <a class="chip ok" href="/seals.html">封印交接条附页 →</a>
+      </div>
+      <p class="muted">写口铁律：缺任一侧封印或缺交接条，整笔回滚、交班计数一律不涨，拒因钉在本页详情。同号牌双会话并发双交班只一路（正式凭证部分唯一索引 + 写口锁兜底）。乙案可先登记意图凭证，升正后游丝选配才改读已交班集合，残交班沉入只读归档。</p>
+      <div class="ho-grid" style="margin-top:8px">
+        <label style="grid-column:minmax(220px,1.4fr)">交班号牌 move_no
+          <input id="ho-move-no" type="text" placeholder="如 MOVE-01 / MOVE-T-1（须先有主行）" />
+        </label>
+        <button type="button" id="ho-load" style="align-self:end">载入交班详情</button>
+        <button type="button" class="secondary" id="ho-load-all" style="align-self:end">全部号牌三灯</button>
+      </div>
+      <div class="ho-badge-row">
+        <span id="ho-badge" class="ho-badge off"><span class="dot"></span><span id="ho-badge-label">未载入号牌</span></span>
+        <span id="ho-voucher-line" class="muted"></span>
+        <span id="ho-counts-line" class="muted"></span>
+      </div>
+      <div id="ho-lamps" class="lamp-row"></div>
+      <div id="ho-reason"></div>
+      <div id="ho-okbox"></div>
+      <div data-write-only>
+        <div class="ho-grid">
+          <label>左侧封印号（side=left）<input id="ho-seal-l" type="text" placeholder="SEAL-…-L" /></label>
+          <label>右侧封印号（side=right）<input id="ho-seal-r" type="text" placeholder="SEAL-…-R" /></label>
+          <label>交接条号（留空且填了班次会自动补号）<input id="ho-slip-no" type="text" placeholder="JTB-…" /></label>
+          <label>交班班次<input id="ho-shift" type="text" value="拉绍德封白班" /></label>
+          <label>备注（可选）<input id="ho-note" type="text" /></label>
+        </div>
+        <div class="ho-actions">
+          <button type="button" id="ho-submit">① 一次写齐交班（甲案 · 缺件整笔回滚）</button>
+          <button type="button" class="secondary" id="ho-intent">② 登记交班意图（乙案 · 入账册+独立凭证，正式表不动）</button>
+          <button type="button" class="secondary" id="ho-promote">③ 升正当前意图凭证</button>
+          <button type="button" class="danger" id="ho-archive">④ 残交班沉入只读归档</button>
+        </div>
+      </div>
+      <div id="ho-detail" class="ho-detail"></div>
+    </section>
     <section class="card">
       <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>

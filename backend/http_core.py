@@ -128,6 +128,124 @@ def handle(method: str, path: str, body: dict | None, cookies: dict, headers: di
         except PermissionError:
             return json_bytes({"error": "未登录"}, 401) + (None, None, None)
         return json_bytes(gate.board()) + (None, None, None)
+    if method == "GET" and path == "/api/gate/handover":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.handover_board(req.query.get("ref") or req.query.get("move_no") or "")) + (None, None, None)
+
+    # ===== 拉绍德封交班写口（watchhair-03）=====
+    from services import movements_svc as handover_svc
+    from services import hairs_svc as hairs_read_svc
+
+    def _write_user():
+        return require_write(req)
+
+    if method == "POST" and path == "/api/movements/handover":
+        # 甲案：主行+工位封印+交接条一次写齐；不齐整笔回滚，计数不涨
+        try:
+            u = _write_user()
+        except PermissionError as e:
+            return json_bytes({"error": str(e)}, 403) + (None, None, None)
+        try:
+            out = handover_svc.handover(body or {}, u["username"])
+        except handover_svc.HandoverConflict as e:
+            return json_bytes(
+                {"error": str(e), "code": e.code, "missing_sides": e.missing_sides}, 409
+            ) + (None, None, None)
+        except handover_svc.HandoverError as e:
+            return json_bytes(
+                {"error": str(e), "code": e.code, "missing_sides": e.missing_sides}, 400
+            ) + (None, None, None)
+        return json_bytes(out) + (None, None, None)
+
+    if method == "POST" and path == "/api/movements/handover/intent":
+        # 乙案：意图入审计账册 + 物化独立凭证，正式表先不动
+        try:
+            u = _write_user()
+        except PermissionError as e:
+            return json_bytes({"error": str(e)}, 403) + (None, None, None)
+        try:
+            out = handover_svc.record_intent(body or {}, u["username"])
+        except handover_svc.HandoverError as e:
+            return json_bytes(
+                {"error": str(e), "code": e.code, "missing_sides": e.missing_sides}, 400
+            ) + (None, None, None)
+        return json_bytes(out) + (None, None, None)
+
+    if method == "POST" and path == "/api/movements/handover/promote":
+        try:
+            u = _write_user()
+        except PermissionError as e:
+            return json_bytes({"error": str(e)}, 403) + (None, None, None)
+        try:
+            out = handover_svc.promote_intent(
+                str((body or {}).get("voucher_no") or ""), u["username"]
+            )
+        except handover_svc.HandoverConflict as e:
+            return json_bytes({"error": str(e), "code": e.code}, 409) + (None, None, None)
+        except handover_svc.HandoverError as e:
+            return json_bytes({"error": str(e), "code": e.code}, 400) + (None, None, None)
+        return json_bytes(out) + (None, None, None)
+
+    if method == "POST" and path == "/api/movements/handover/archive":
+        try:
+            u = _write_user()
+        except PermissionError as e:
+            return json_bytes({"error": str(e)}, 403) + (None, None, None)
+        try:
+            out = handover_svc.archive_residuals(
+                voucher_no=str((body or {}).get("voucher_no") or ""),
+                move_no=str((body or {}).get("move_no") or ""),
+                actor=u["username"],
+            )
+        except handover_svc.HandoverError as e:
+            return json_bytes({"error": str(e), "code": e.code}, 400) + (None, None, None)
+        return json_bytes(out) + (None, None, None)
+
+    if method == "GET" and path == "/api/movements/handover":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        detail = handover_svc.handover_detail(
+            move_no=req.query.get("move_no") or "",
+            voucher_no=req.query.get("voucher_no") or "",
+        )
+        return json_bytes({"detail": detail}) + (None, None, None)
+
+    if method == "GET" and path == "/api/movements/seals":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        appendix = handover_svc.seal_appendix(req.query.get("move_no") or "")
+        return json_bytes({"appendix": appendix}) + (None, None, None)
+
+    if method == "GET" and path == "/api/movements/reconcile":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes({"reconcile": handover_svc.reconcile()}) + (None, None, None)
+
+    if method == "GET" and path == "/api/movements/archive":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        limit = int(req.query.get("limit") or 100)
+        return json_bytes({"items": handover_svc.list_archive(limit)}) + (None, None, None)
+
+    if method == "GET" and path == "/api/hairs/selectable":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        items = hairs_read_svc.selectable_movements()
+        return json_bytes({"items": items, "count": len(items),
+                           "handed": hairs_read_svc.handed_move_nos()}) + (None, None, None)
 
     from services import API_MAP
     for slug, modname in API_MAP.items():

@@ -1,0 +1,51 @@
+
+[PASS] movements.html 交班控制台
+   ✓ 载入详情后正式徽文案=正式已交班
+   ✓ 详情区渲染凭证/封印/账册
+   ✓ 漏封印号牌：正式徽不亮且文案=未交班·已拒
+   ✓ 拒因钉显在入台详情（点名双侧缺）
+   ✓ 红态详情明示封印零行/交接条零行与账册 AT-X
+   ✓ 三灯渲染 3 张 lamp
+   ✓ 全部灯板卡片渲染（含 MOVE-01）
+   ✓ 在仓表渲染
+
+[PASS] seals.html 封印附页
+   ✓ 附页点出缺侧（左侧/右侧）
+   ✓ 联查表 mismatch_count=0
+   ✓ 统计 tiles 渲染
+   ✓ 归档层快照渲染
+   ✓ 三灯渲染
+
+[PASS] hairs.html 游丝选配候选
+   ✓ 已交班候选卡片含 MOVE-UI-1
+   ✓ 候选附凭证号
+   ✓ 三灯渲染
+   ✓ 在仓表渲染游丝行
+
+[PASS] balances.html 交班痕
+   ✓ 齐套号牌显“见到交班痕”+凭证
+   ✓ 缺件号牌显“未见交班痕”+缺侧
+   ✓ 在仓表渲染摆轮行
+
+[PASS] rates.html
+   ✓ 在仓表/空态已渲染
+   ✓ 汇总区已填充
+
+[PASS] certs.html
+   ✓ 在仓表/空态已渲染
+   ✓ 汇总区已填充
+
+[PASS] isochrons.html
+   ✓ 在仓表/空态已渲染
+   ✓ 汇总区已填充
+
+[PASS] positions.html
+   ✓ 在仓表/空态已渲染
+   ✓ 汇总区已填充
+
+[PASS] temps.html
+   ✓ 在仓表/空态已渲染
+   ✓ 汇总区已填充
+
+FRONTEND SMOKE PASSED: 9 个页面脚本运行时冒烟全部通过
+SMOKE_EXIT=0

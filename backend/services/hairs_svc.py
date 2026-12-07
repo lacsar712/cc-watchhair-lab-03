@@ -19,6 +19,72 @@ def get_item(item_id: int) -> dict[str, Any] | None:
     return dict(r) if r else None
 
 
+# ----------------------------------------------------------------------------
+# 游丝选配 · 交班读集合（hairs_svc 独立一灯）
+#   只认 movements_svc 的 formal 已交班集合；残交班/只有主行读不到。
+# ----------------------------------------------------------------------------
+def formal_handed_map() -> dict[str, dict[str, Any]]:
+    from services import movements_svc
+    return movements_svc.formal_handed_map()
+
+
+def handed_move_nos() -> list[str]:
+    """已交班号牌列表（游丝选配待办的唯一合法来源）。"""
+    return sorted(formal_handed_map().keys())
+
+
+def selectable_movements(limit: int = 500) -> list[dict[str, Any]]:
+    """可选配机芯：movement_in 主行且该号牌已正式交班（去重，附凭证摘要）。"""
+    handed = formal_handed_map()
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM movement_in ORDER BY id DESC LIMIT ?", (limit,)
+        ).fetchall()
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for r in rows:
+        d = dict(r)
+        mn = str(d.get("move_no") or "")
+        if mn in handed and mn not in seen:
+            seen.add(mn)
+            d["handover"] = {
+                "voucher_no": handed[mn].get("voucher_no"),
+                "slip_no": handed[mn].get("slip_no"),
+                "shift": handed[mn].get("shift"),
+                "promoted_at": handed[mn].get("promoted_at"),
+            }
+            out.append(d)
+    return out
+
+
+def handover_lamp(ref: str = "") -> dict[str, Any]:
+    """hairs_svc 自己的交班灯：选配读口是否读到已交班集合。"""
+    handed = formal_handed_map()
+    if ref:
+        ok = ref in handed
+        if ok:
+            return {
+                "service": "hairs_svc", "title": "游丝选配·已交班集合读", "ref": ref,
+                "ok": True,
+                "detail": f"{ref} 已在正式交班集合（凭证 {handed[ref].get('voucher_no')}），游丝选配放行",
+            }
+        return {
+            "service": "hairs_svc", "title": "游丝选配·已交班集合读", "ref": ref,
+            "ok": False,
+            "detail": f"{ref} 不在已交班集合：交班空/残交班不得被刷成可选配，选配写口同拒",
+        }
+    with connect() as conn:
+        moves = [r["move_no"] for r in conn.execute(
+            "SELECT move_no FROM movement_in GROUP BY move_no"
+        ).fetchall()]
+    missing = [m for m in moves if m not in handed]
+    return {
+        "service": "hairs_svc", "title": "游丝选配·已交班集合读", "ref": "",
+        "ok": not missing,
+        "detail": f"已交班集合 {len(handed)} 个号牌；主行在册但未交班 {len(missing)} 个：{', '.join(missing[:8])}",
+    }
+
+
 def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
     data = dict(payload or {})
     data.setdefault("status", '试配')
@@ -32,6 +98,17 @@ def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
         raise ValueError("spring_code不能为空")
     if data.get("status") in (None, ""):
         raise ValueError("status不能为空")
+
+    # 交班门闩（hairs_svc 自己的读/写灯）：只有升正的合格已交班号牌可选配；
+    # 只有 movement_in 主行、或乙案残交班 intent/archived 一律拒，
+    # 杜绝“hairs 把残交班刷成可选配”的假绿。
+    move_no = str(data.get("move_no") or "").strip()
+    from services import movements_svc
+    if move_no not in movements_svc.formal_handed_map():
+        raise ValueError(
+            f"游丝选配拒绝：号牌 {move_no} 尚未完成合格交班"
+            "（主行 + 工位左右封印 + 交接条一次写齐并升正）；残交班不可选配"
+        )
 
     data["created_at"] = now_iso()
     data["updated_at"] = now_iso()

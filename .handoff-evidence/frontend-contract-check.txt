@@ -1,0 +1,11 @@
+[OK]   movements.html <- js/pages/movements.js: 28 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, cross-out, cross-ref, data-table, ho-archive, ho-badge, ho-badge-label, ho-counts-line, ho-detail, ho-intent, ho-lamps, ho-load, ho-load-all, ho-move-no, ho-note, ho-okbox, ho-promote, ho-reason, ho-seal-l, ho-seal-r, ho-shift, ho-slip-no, ho-submit, ho-voucher-line, readiness-box, summary-box)
+[OK]   seals.html <- js/pages/seals.js: 12 个 id 引用全部命中 (appx-checked, archive-box, btn-archive-refresh, btn-rec-refresh, btn-reconcile, btn-seal-all, btn-seal-query, reconcile-box, seal-appendix, seal-lamps, seal-ref, seal-stats)
+[OK]   hairs.html <- js/pages/hairs.js: 11 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, btn-selectable-refresh, cross-out, cross-ref, data-table, hairs-lamp, readiness-box, selectable-box, summary-box)
+[OK]   balances.html <- js/pages/balances.js: 11 个 id 引用全部命中 (action-form, bal-ho-ref, bal-ho-trace, btn-bal-ho-query, btn-cross, btn-refresh, cross-out, cross-ref, data-table, readiness-box, summary-box)
+[OK]   rates.html <- js/pages/rates.js: 8 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, cross-out, cross-ref, data-table, readiness-box, summary-box)
+[OK]   certs.html <- js/pages/certs.js: 8 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, cross-out, cross-ref, data-table, readiness-box, summary-box)
+[OK]   isochrons.html <- js/pages/isochrons.js: 8 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, cross-out, cross-ref, data-table, readiness-box, summary-box)
+[OK]   positions.html <- js/pages/positions.js: 8 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, cross-out, cross-ref, data-table, readiness-box, summary-box)
+[OK]   temps.html <- js/pages/temps.js: 8 个 id 引用全部命中 (action-form, btn-cross, btn-refresh, cross-out, cross-ref, data-table, readiness-box, summary-box)
+
+CONTRACT CHECK PASSED: 全部 DOM 契约命中

@@ -32,3 +32,43 @@ body:not(.login-shell){display:grid;grid-template-columns:200px 1fr}
 .timeline a.active{border-left-color:var(--accent);color:var(--accent)}
 .brand{display:block;font-weight:700;color:var(--accent);margin:0 0 14px 8px}
 
+/* ===== 拉绍德封交班域（watchhair-03） ===== */
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button.danger{background:#6e3333;color:#f3e6e2;border:1px solid #8a4a4a}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ho-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.ho-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ho-badge-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px}
+.ho-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid var(--line);color:var(--muted);background:#00000022}
+.ho-badge .dot{width:12px;height:12px;border-radius:50%;background:var(--muted);box-shadow:none}
+.ho-badge.lit{border-color:var(--accent);color:var(--accent);background:#c0a46a18;box-shadow:0 0 18px #c0a46a33}
+.ho-badge.lit .dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.ho-badge.off{border-color:#b06a4a;color:#d08a5a}
+.ho-badge.off .dot{background:#d08a5a;box-shadow:0 0 8px #d08a5a66}
+.lamp-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.lamp{display:flex;align-items:flex-start;gap:8px;flex:1 1 260px;min-width:240px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#00000022;font-size:12.5px}
+.lamp .lamp-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;margin-top:4px;background:#b06a4a}
+.lamp.ok{border-color:#c0a46a88}
+.lamp.ok .lamp-dot{background:var(--accent);box-shadow:0 0 8px #c0a46aaa}
+.lamp.bad{border-color:#b06a4a88}
+.lamp b{display:block;font-size:13px;margin-bottom:2px}
+.lamp .lamp-detail{color:var(--muted);line-height:1.5}
+.side-chip{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;margin:2px 4px 2px 0}
+.side-chip.ok{border-color:var(--accent);color:var(--accent);background:#c0a46a14}
+.side-chip.miss{border-color:#d08a5a;color:#e09a6a;background:#5a2a2a44}
+.ho-reason{border:1px solid #8a4a4a;background:#5a2a2a44;color:#f0c9bd;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin:8px 0}
+.ho-okbox{border:1px solid #c0a46a88;background:#c0a46a12;color:var(--accent);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;margin:8px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 18px;font-size:13px;margin:8px 0}
+.kv div b{color:var(--muted);font-weight:600;margin-right:6px}
+.ho-sub{font-size:13px;color:var(--muted);margin:10px 0 4px}
+.ho-attempts{max-height:260px;overflow:auto}
+.ho-plate-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ho-plate-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#00000022;font-size:13px}
+.ho-plate-card h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ho-plate-card .pc-detail{color:var(--muted);font-size:12px;line-height:1.55;margin:4px 0}
+.ho-stat-tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ho-stat{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:#00000022;font-size:12px;color:var(--muted)}
+.ho-stat b{display:block;font-size:18px;color:var(--text)}
+.ho-link-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+@media (max-width:860px){ body:not(.login-shell){grid-template-columns:1fr} .timeline{min-height:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center} .timeline .brand{width:100%;margin-bottom:4px} .timeline a{border-left:none;border-bottom:2px solid var(--line)} .timeline a.active{border-bottom-color:var(--accent)} }
+

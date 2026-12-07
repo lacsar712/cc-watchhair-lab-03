@@ -1,0 +1,20 @@
+
+tests/test_wh_handoff_race.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_missing_seals_rejects_and_everything_rolls_back
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_partial_seal_names_the_missing_side_and_rolls_back
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_missing_slip_rolls_back_seals_too
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_incomplete_new_plate_rolls_back_main_row_as_well
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_full_bundle_commits_once_and_lights_official_badge
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_observer_role_cannot_write_handover
+FAILED tests/test_wh_handoff_alpha.py::test_alpha_reconcile_matches_books_after_rejection_and_commit
+FAILED tests/test_wh_handoff_beta.py::test_beta_intent_is_ledgered_and_materialized_without_touching_official_table
+FAILED tests/test_wh_handoff_beta.py::test_beta_hairs_must_not_sweep_residual_intent_into_selectable
+FAILED tests/test_wh_handoff_beta.py::test_beta_archive_sinks_residual_into_readonly_archive
+FAILED tests/test_wh_handoff_beta.py::test_beta_promote_complete_intent_then_hairs_reads_formal_set
+FAILED tests/test_wh_handoff_beta.py::test_beta_gate_seal_lamp_red_when_only_main_row_exists
+FAILED tests/test_wh_handoff_beta.py::test_beta_gate_snapshot_exposes_handover_lamps_and_missing_side
+FAILED tests/test_wh_handoff_race.py::test_race_service_layer_double_session_only_one_path
+FAILED tests/test_wh_handoff_race.py::test_race_http_layer_two_sessions_concurrent
+FAILED tests/test_wh_handoff_race.py::test_race_three_sequential_duplicate_attempts_still_single_path
+16 failed in 31.39s
